@@ -52,9 +52,21 @@ RSpec.describe MathematicalTreeprocessor do
     doc = load_doc 'Area is latexmath:[\pi r^2].'
 
     source = (doc.find_by context: :paragraph)[0].source
-    expect(source).to match(/\AArea is image:stem-\h{32}\.png\[width=\d+,height=\d+\]\.\z/)
+    expect(source).to match(/\AArea is pass:m\[image:stem-\h{32}\.png\[width=\d+,height=\d+\\\]\]\.\z/)
     target = source[/stem-\h{32}\.png/]
     expect(generated_files).to eq [%(images/#{target})]
+  end
+
+  it 'keeps an underscore in the inline image target out of the emphasis' do
+    doc = load_doc <<~'EOS', 'imagesoutdir' => (::File.join tmp_dir, '_exports')
+      Area is latexmath:[\pi r^2].
+      _Note._
+    EOS
+
+    html = doc.convert
+    expect(html).to include '<em>Note.</em>'
+    expect(html.scan(/<img src="([^"]+)"/).flatten).to eq generated_files
+    expect(generated_files).to match [%r{\A_exports/stem-\h{32}\.png\z}]
   end
 
   it 'leaves the document untouched when stem is not set' do

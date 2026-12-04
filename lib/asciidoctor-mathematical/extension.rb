@@ -145,7 +145,8 @@ class MathematicalTreeprocessor < Asciidoctor::Extensions::Treeprocessor
         if inline
           %(pass:[<span class="steminline">#{img_target}</span>])
         else
-          %(image:#{img_target}[width=#{img_width},height=#{img_height}])
+          # pass the macro through so the inline formatting cannot reach into the image target
+          %(pass:m[image:#{img_target}[width=#{img_width},height=#{img_height}\\]])
         end
       end
     end
