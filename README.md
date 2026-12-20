@@ -11,11 +11,14 @@ Alternative stem processor for asciidoctor based on
 
 ## Features
 
-asciidoctor-mathematical processes `latexmath` and `stem` blocks and inline
-macros and replaces them with generated SVG or PNG images, thus enables `stem`
-contents on a much wider range of asciidoctor backends. Currently, it is
-tested to works well with the html, docbook, pdf and latex backends. For
-`stem` blocks and macros, only the `latexmath` type is supported.
+asciidoctor-mathematical processes `asciimath`, `latexmath`, and `stem` blocks
+and inline macros, replacing them with generated SVG or PNG images. This enables
+STEM content on a wider range of Asciidoctor backends. Currently, it is tested
+with the HTML, DocBook, PDF, and LaTeX backends.
+
+Set the `:stem:` document attribute to enable STEM processing. A `[stem]`
+block or `stem:[...]` inline macro uses AsciiMath by default. Set
+`:stem: latexmath` to use LaTeX notation for these generic forms instead.
 
 ### Package Specific Attributes
 
